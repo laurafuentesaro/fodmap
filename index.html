@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan FODMAP - Romina Gancman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-1: #fafafa;
+            --gray-2: #f5f5f5;
+            --gray-3: #eeeeee;
+            --gray-4: #e5e5e5;
+            --gray-5: #d4d4d4;
+            --gray-6: #a3a3a3;
+            --gray-7: #737373;
+            --gray-8: #525252;
+            --gray-9: #404040;
+            --gray-10: #262626;
+            --gray-11: #171717;
+            --gray-12: #0a0a0a;
+            
+            --purple: #8b5cf6;
+            --purple-light: #a78bfa;
+            --green: #10b981;
+            --green-light: #34d399;
+            --orange: #f59e0b;
+            --red: #ef4444;
+            --red-light: #ff6b6b;
+            
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+            
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--gray-11);
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding: 48px 0;
+            border-bottom: 1px solid var(--gray-3);
+        }
+        
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 16px;
+            background: linear-gradient(to right, var(--purple) 0%, var(--purple-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--gray-7);
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+        
+        .patient-info {
+            font-size: 14px;
+            color: var(--gray-6);
+            margin-top: 16px;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        
+        .stat-card {
+            background: var(--gray-1);
+            border: 1px solid var(--gray-3);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        
+        .stat-card:hover {
+            border-color: var(--purple-light);
+            transform: translateY(-1px);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-7);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Alert Box */
+        .alert-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--orange);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            margin-bottom: 32px;
+        }
+        
+        .alert-box h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-11);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .alert-icon {
+            font-size: 20px;
+        }
+        
+        .alert-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .alert-box li {
+            font-size: 14px;
+            color: var(--gray-9);
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        .alert-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--orange);
+            font-weight: 700;
+        }
+        
+        /* Section Title */
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+        
+        /* Day Cards Grid */
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .day-card {
+            background: var(--white);
+            border: 1px solid var(--gray-3);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+        
+        .day-card:hover {
+            border-color: var(--purple-light);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        .day-header {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+            color: var(--white);
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: -0.01em;
+        }
+        
+        .day-content {
+            padding: 24px;
+        }
+        
+        /* Meals */
+        .meal {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray-3);
+        }
+        
+        .meal:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .meal-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--purple);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+        
+        .meal-content {
+            font-size: 14px;
+            color: var(--gray-9);
+            line-height: 1.6;
+        }
+        
+        .meal-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 8px;
+        }
+        
+        .meal-content li {
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .meal-content li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--purple-light);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .meal-note {
+            font-size: 12px;
+            color: var(--gray-7);
+            font-style: italic;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: var(--gray-1);
+            border-radius: var(--radius-sm);
+        }
+        
+        /* Tips Section */
+        .tips-section {
+            margin: 48px 0;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        
+        .tip-card {
+            background: var(--gray-1);
+            border: 1px solid var(--gray-3);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.2s ease;
+        }
+        
+        .tip-card:hover {
+            border-color: var(--purple-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .tip-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        
+        .tip-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 8px;
+        }
+        
+        .tip-text {
+            font-size: 14px;
+            color: var(--gray-8);
+            line-height: 1.6;
+        }
+        
+        /* Shopping List */
+        .shopping-section {
+            margin: 48px 0;
+        }
+        
+        .shopping-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        
+        .shopping-card {
+            background: var(--white);
+            border: 1px solid var(--gray-3);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        
+        .shopping-header {
+            background: var(--gray-1);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--gray-3);
+        }
+        
+        .shopping-icon {
+            font-size: 24px;
+        }
+        
+        .shopping-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--black);
+        }
+        
+        .shopping-list {
+            padding: 20px;
+        }
+        
+        .shopping-item {
+            font-size: 14px;
+            color: var(--gray-9);
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-2);
+        }
+        
+        .shopping-item:last-child {
+            border-bottom: none;
+        }
+        
+        .shopping-notes {
+            background: var(--gray-1);
+            border: 1px solid var(--gray-3);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+        
+        .notes-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 16px;
+        }
+        
+        .notes-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .notes-list li {
+            font-size: 14px;
+            color: var(--gray-9);
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        .notes-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--purple);
+            font-weight: 700;
+        }
+        
+        /* Recipe Section */
+        .recipe-section {
+            background: var(--gray-1);
+            border: 1px solid var(--gray-3);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin: 48px 0;
+        }
+        
+        .recipe-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 24px;
+        }
+        
+        .recipe-grid {
+            display: grid;
+            gap: 24px;
+        }
+        
+        .recipe-card {
+            background: var(--white);
+            border: 1px solid var(--gray-3);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+        
+        .recipe-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 12px;
+        }
+        
+        .recipe-card p {
+            font-size: 14px;
+            color: var(--gray-9);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .recipe-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .recipe-card li {
+            font-size: 14px;
+            color: var(--gray-9);
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .recipe-card li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--purple-light);
+        }
+        
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-left: 4px solid var(--red);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            margin: 32px 0;
+        }
+        
+        .warning-box h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--red);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .warning-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .warning-box li {
+            font-size: 14px;
+            color: var(--gray-9);
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        .warning-box li:before {
+            content: "❌";
+            position: absolute;
+            left: 0;
+            font-size: 14px;
+        }
+        
+        /* Success Box */
+        .success-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border-left: 4px solid var(--green);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            margin: 32px 0;
+        }
+        
+        .success-box h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .success-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .success-box li {
+            font-size: 14px;
+            color: var(--gray-9);
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        
+        .success-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: 700;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+            
+            .week-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+            
+            .tips-grid,
+            .shopping-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Plan FODMAP</h1>
+            <p class="subtitle">Plan Especializado para Divertículos</p>
+            <p class="patient-info">Romina Gancman • 38 años • Noviembre 2025</p>
+        </div>
+        
+        <!-- Patient Stats -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-number">54 kg</div>
+                <div class="stat-label">Peso Actual</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1,60 m</div>
+                <div class="stat-label">Altura</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">21.1</div>
+                <div class="stat-label">IMC Saludable</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">20-40g</div>
+                <div class="stat-label">Carbohidratos/día</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2.5 L</div>
+                <div class="stat-label">Agua Diaria</div>
+            </div>
+        </div>
+        
+        <!-- Critical Protocol Alert -->
+        <div class="alert-box">
+            <h3>
+                <span class="alert-icon">⚠️</span>
+                Protocolo Crítico - Anti-Estreñimiento
+            </h3>
+            <ul>
+                <li>AGUA: 2-2.5 litros diarios (NO NEGOCIABLE)</li>
+                <li>SEMILLAS DE LINO MOLIDO: 1-2 cucharadas diarias</li>
+                <li>MAGNESIO CITRATO: antes de dormir</li>
+                <li>VEGETALES: SIEMPRE muy cocidos (nunca crudos)</li>
+                <li>FRUTOS SECOS: Solo MOLIDOS o en mantequillas</li>
+                <li>MASTICAR: Mínimo 20-30 veces cada bocado</li>
+                <li>EJERCICIO: Mantener gimnasia 2-4 veces/semana</li>
+            </ul>
+        </div>
+        
+        <!-- Weekly Plan -->
+        <h2 class="section-title">Plan Semanal de Alimentación</h2>
+        
+        <div class="week-grid">
+            <!-- LUNES -->
+            <div class="day-card">
+                <div class="day-header">LUNES</div>
+                <div class="day-content">
+                    <div class="meal">
+                        <div class="meal-name">Desayuno - Opción 1</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras sin azúcar</li>
+                                <li>1 rebanada de pan de almendras con manteca</li>
+                                <li>2 huevos revueltos con espinaca cocida + queso</li>
+                                <li>5 frutillas frescas</li>
+                            </ul>
+                            <div class="meal-note">⚠️ Si no tolera huevo: sustituir por jamón cocido o pavo</div>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Almuerzo</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Pechuga de pollo grillada (150-180g)</li>
+                                <li>Vegetales cocidos: zanahoria, zapallo, zapallito</li>
+                                <li>1 cucharada aceite de oliva</li>
+                                <li>Frutos rojos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Merienda</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras o té</li>
+                                <li>Queso gouda (40g)</li>
+                                <li>Jamón cocido (3-4 fetas)</li>
+                                <li>5 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Cena</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Bife de lomo (150g) a la plancha</li>
+                                <li>Puré de zapallo con manteca</li>
+                                <li>Espinaca cocida con aceite de oliva y parmesano</li>
+                                <li>10 frutillas o 20 arándanos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MARTES -->
+            <div class="day-card">
+                <div class="day-header">MARTES</div>
+                <div class="day-content">
+                    <div class="meal">
+                        <div class="meal-name">Desayuno - Opción 1</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras</li>
+                                <li>Panqueques de harina de almendras con manteca</li>
+                                <li>1/2 manzana cocida en rodajas</li>
+                                <li>Mantequilla de almendras (10g)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Almuerzo</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Pescado al horno (150g) con limón y perejil</li>
+                                <li>Vegetales asados muy cocidos: zapallito, morrón rojo, berenjena, zanahoria</li>
+                                <li>1 cucharada aceite de oliva</li>
+                                <li>10 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Merienda</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Té verde o infusión</li>
+                                <li>Yogur griego sin lactosa (150g)</li>
+                                <li>10 arándanos</li>
+                                <li>Canela</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Cena</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>"Milanesa" de pollo con harina de almendras (150g)</li>
+                                <li>Puré de zanahoria con manteca</li>
+                                <li>Vegetales salteados cocidos</li>
+                                <li>1/2 manzana cocida con canela</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MIÉRCOLES -->
+            <div class="day-card">
+                <div class="day-header">MIÉRCOLES</div>
+                <div class="day-content">
+                    <div class="meal">
+                        <div class="meal-name">Desayuno - Opción 1</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras</li>
+                                <li>Pan de almendras con queso crema sin lactosa</li>
+                                <li>Espinaca cocida + pavo o jamón</li>
+                                <li>20 arándanos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Almuerzo - TAJINE DE POLLO</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>150g pollo con morrón rojo cocido</li>
+                                <li>Zanahoria cocida</li>
+                                <li>Especias: cúrcuma, jengibre, comino, pimentón</li>
+                                <li>Zapallo asado como acompañamiento</li>
+                                <li>10 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Merienda</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras o té</li>
+                                <li>Queso parmesano (40g)</li>
+                                <li>Pavo o jamón cocido (3-4 fetas)</li>
+                                <li>1/4 palta</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Cena</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Carne picada magra (150g) con vegetales cocidos</li>
+                                <li>Morrón rojo, zanahoria rallada, zapallito</li>
+                                <li>Especias: comino, cúrcuma, pimentón</li>
+                                <li>Crema de zapallo</li>
+                                <li>20 arándanos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- JUEVES -->
+            <div class="day-card">
+                <div class="day-header">JUEVES</div>
+                <div class="day-content">
+                    <div class="meal">
+                        <div class="meal-name">Desayuno - Opción 1</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras</li>
+                                <li>Pan de almendras con palta y jamón</li>
+                                <li>10 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Almuerzo - Pollo al Curry</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>150g pollo con leche de coco</li>
+                                <li>Zanahoria, zapallito, morrón rojo (todo cocido)</li>
+                                <li>Crema de zapallo</li>
+                                <li>20 arándanos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Merienda</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Té verde o infusión</li>
+                                <li>1 rebanada pan de almendras</li>
+                                <li>Queso crema sin lactosa (30g)</li>
+                                <li>5 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Cena</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Carne al horno (150g)</li>
+                                <li>Verduras grilladas cocidas: berenjena, zapallito, morrón rojo, zanahoria</li>
+                                <li>Aceite de oliva</li>
+                                <li>10 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VIERNES -->
+            <div class="day-card">
+                <div class="day-header">VIERNES</div>
+                <div class="day-content">
+                    <div class="meal">
+                        <div class="meal-name">Desayuno - Bowl de Yogur</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras</li>
+                                <li>Yogur griego sin lactosa (100g)</li>
+                                <li>Mantequilla de almendras + 5 frutillas</li>
+                                <li>Semillas de lino molido + canela</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Almuerzo - SALMÓN THAI</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>150g salmón con leche de coco</li>
+                                <li>Jengibre, cúrcuma, curry</li>
+                                <li>Vegetales cocidos: zanahoria, morrón, zapallito</li>
+                                <li>10 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Merienda</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras o té</li>
+                                <li>Yogur sin lactosa (150g)</li>
+                                <li>10 arándanos + 5 frutillas</li>
+                                <li>Semillas de lino molido</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Cena</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>"Milanesas" de pollo con harina de almendras (150g)</li>
+                                <li>Puré mixto: zapallo y zanahoria</li>
+                                <li>Morrón amarillo asado</li>
+                                <li>1/2 manzana cocida</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SÁBADO -->
+            <div class="day-card">
+                <div class="day-header">SÁBADO</div>
+                <div class="day-content">
+                    <div class="meal">
+                        <div class="meal-name">Desayuno - Panqueques</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras</li>
+                                <li>Panqueques de almendras (2-3) con mantequilla</li>
+                                <li>5 frutillas + canela</li>
+                                <li>Yogur sin lactosa (50g) como topping</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Almuerzo</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Pollo al horno con mostaza y hierbas (150g)</li>
+                                <li>Vegetales asados: zapallo, zanahoria, zapallito, berenjena</li>
+                                <li>Aceite de oliva y orégano</li>
+                                <li>20 arándanos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Merienda</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Té verde o infusión</li>
+                                <li>Queso gouda (40g)</li>
+                                <li>Jamón crudo (3-4 fetas)</li>
+                                <li>5 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Cena - CHOP SUEY</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>150g carne en tiras</li>
+                                <li>Vegetales cocidos salteados</li>
+                                <li>Salsa sin soja + jengibre</li>
+                                <li>10 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DOMINGO -->
+            <div class="day-card">
+                <div class="day-header">DOMINGO</div>
+                <div class="day-content">
+                    <div class="meal">
+                        <div class="meal-name">Desayuno</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras</li>
+                                <li>Tostadas de pan de almendras (2)</li>
+                                <li>Huevos revueltos (si tolera) o pavo</li>
+                                <li>Espinaca cocida + queso parmesano + tomate cocido</li>
+                                <li>1/2 manzana cocida</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Almuerzo - Pollo Relleno</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Pechuga de pollo rellena (150g)</li>
+                                <li>Relleno: espinaca cocida + queso parmesano</li>
+                                <li>Puré de zapallo</li>
+                                <li>Mix vegetales cocidos: zanahoria, zapallito, morrón</li>
+                                <li>10 frutillas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Merienda</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Café con leche de almendras o té</li>
+                                <li>1 rebanada pan de almendras</li>
+                                <li>1/4 palta con sal y limón</li>
+                                <li>10 arándanos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="meal">
+                        <div class="meal-name">Cena</div>
+                        <div class="meal-content">
+                            <ul>
+                                <li>Bife a la plancha (150g)</li>
+                                <li>Vegetales cocidos: zanahoria rallada, espinaca, morrón rojo, zapallito</li>
+                                <li>Aceite de oliva y limón</li>
+                                <li>20 arándanos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Critical Warnings -->
+        <div class="warning-box">
+            <h3>
+                <span class="alert-icon">🚨</span>
+                NUNCA Consumir (Divertículos)
+            </h3>
+            <ul>
+                <li>Vegetales crudos de ningún tipo</li>
+                <li>Frutos secos enteros (almendras, nueces completas)</li>
+                <li>Semillas de chía (completamente eliminada)</li>
+                <li>Semillas de lino enteras (solo molidas)</li>
+                <li>Cereales: arroz, quinoa, avena, mijo, trigo</li>
+                <li>Leche de vaca o productos lácteos con lactosa</li>
+                <li>Alimentos FODMAP altos: ajo, cebolla, legumbres</li>
+            </ul>
+        </div>
+        
+        <div class="success-box">
+            <h3>
+                <span class="alert-icon">✓</span>
+                SIEMPRE Consumir
+            </h3>
+            <ul>
+                <li>Vegetales MUY COCIDOS (hasta que se deshagan con tenedor)</li>
+                <li>Frutos secos solo MOLIDOS o en mantequillas cremosas</li>
+                <li>Harina de almendras para pan y recetas</li>
+                <li>Leche de almendras sin azúcar</li>
+                <li>Quesos permitidos: parmesano, gouda, suizo, provolone</li>
+                <li>Frutas: solo frutos rojos (peladas) y manzanas cocidas</li>
+                <li>Grasas saludables: aceite de oliva, palta, manteca, ghee</li>
+                <li>Proteínas de calidad: pollo, carne magra, pescado</li>
+            </ul>
+        </div>
+        
+        <!-- Tips Section -->
+        <section class="tips-section">
+            <h2 class="section-title">Claves del Éxito</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">💧</div>
+                    <h3 class="tip-title">Hidratación Extrema</h3>
+                    <p class="tip-text">2-2.5 litros diarios MÍNIMO. Agua tibia con limón al despertar. Fundamental para combatir estreñimiento.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🥘</div>
+                    <h3 class="tip-title">Vegetales Cocidos</h3>
+                    <p class="tip-text">SIEMPRE muy cocidos, nunca crudos o al dente. Textura suave que se deshaga fácilmente.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🥜</div>
+                    <h3 class="tip-title">Frutos Secos Molidos</h3>
+                    <p class="tip-text">Solo mantequillas cremosas o harinas. NUNCA enteros - pueden irritar divertículos.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">⏱</div>
+                    <h3 class="tip-title">Ayuno 12-14h</h3>
+                    <p class="tip-text">Entre cena (19:00-20:00) y desayuno (7:00-8:00). Reduce inflamación intestinal.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🍴</div>
+                    <h3 class="tip-title">Masticación Consciente</h3>
+                    <p class="tip-text">20-30 veces cada bocado. Facilita digestión y previene distensión abdominal.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">💊</div>
+                    <h3 class="tip-title">Magnesio Nocturno</h3>
+                    <p class="tip-text">Citrato antes de dormir. Mejora tránsito intestinal y calidad del sueño.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🏃‍♀️</div>
+                    <h3 class="tip-title">Movimiento Diario</h3>
+                    <p class="tip-text">Gimnasia 2-4 veces/semana + caminar 30 min diarios. Estimula peristaltismo intestinal.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Recipe Section -->
+        <section class="recipe-section">
+            <h2 class="recipe-title">Recetas Fundamentales</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <h4>Pan de Harina de Almendras (12 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>240g harina de almendras</li>
+                        <li>6 huevos</li>
+                        <li>1 sobre (10g) polvo de hornear</li>
+                        <li>80cc agua</li>
+                        <li>2 cucharadas psyllium husk</li>
+                        <li>1 cucharadita sal marina</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Procesar todos los ingredientes hasta mezcla homogénea. Hornear en budinera aceitada a 180°C por 25-30 min. Freezar porciones individuales.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Pan de Harina de Lino (12 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>240g harina de lino dorado (moler semillas)</li>
+                        <li>6 huevos</li>
+                        <li>1 sobre (10g) polvo de hornear</li>
+                        <li>80cc agua</li>
+                        <li>2 cucharadas psyllium husk</li>
+                        <li>1 cucharadita sal marina</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Igual que pan de almendras. Rico en omega 3 antiinflamatorio y excelente para fibra soluble.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Crackers de Almendras (6 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>125g harina de almendras</li>
+                        <li>1 cucharada psyllium husk</li>
+                        <li>1 cucharadita sal o levadura nutricional</li>
+                        <li>Hierbas secas (orégano, romero)</li>
+                        <li>Agua tibia cantidad necesaria</li>
+                        <li>Aceite de oliva para pincelar</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Mezclar secos, agregar agua hasta masa manejable. Reposar 5 min. Estirar entre papeles manteca hasta 2-3mm. Cortar cuadrados. Pincelar con aceite. Hornear 180°C por 12-15 min hasta dorar.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Tortillas de Almendras (4 unidades)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>120g harina de almendras</li>
+                        <li>2 huevos</li>
+                        <li>2 cucharadas psyllium husk</li>
+                        <li>1/4 taza agua tibia</li>
+                        <li>1/2 cucharadita sal</li>
+                        <li>1 cucharada aceite de oliva</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Mezclar todo, reposar 5 min. Dividir en 4 bolas. Aplanar entre papeles manteca. Cocinar en sartén seca 1-2 min por lado. Usar para wraps, quesadillas o mini pizzas.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Panqueques de Almendras (6-8 panqueques)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>1 taza harina de almendras</li>
+                        <li>3 huevos</li>
+                        <li>1/4 taza leche de almendras</li>
+                        <li>1 cucharadita polvo de hornear</li>
+                        <li>Canela al gusto</li>
+                        <li>Manteca para cocinar</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Batir todos los ingredientes. Calentar sartén con manteca. Verter porciones pequeñas. Cocinar 2 min por lado hasta dorar. Servir con mantequilla y canela.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Tajine de Pollo (2 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>300g pollo en cubos</li>
+                        <li>Morrón rojo + zanahoria (cocidos)</li>
+                        <li>Especias: cúrcuma, jengibre, comino, pimentón</li>
+                        <li>Limón en rodajas</li>
+                        <li>Aceite de oliva + caldo</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Dorar pollo. Saltear vegetales 5 min. Agregar especias y limón. Cocinar 20-25 min hasta vegetales muy tiernos.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Salmón o Pollo Thai (2 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>300g salmón o pollo</li>
+                        <li>200ml leche de coco</li>
+                        <li>Zanahoria, morrón, zapallito</li>
+                        <li>Jengibre rallado, curry, cúrcuma</li>
+                        <li>Jugo de lima + cilantro</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Saltear vegetales 5-7 min. Agregar jengibre y especias. Incorporar leche de coco y proteína. Cocinar 12-15 min hasta vegetales muy cocidos.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Chop Suey de Carne (2 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>300g carne en tiras</li>
+                        <li>Zanahoria, morrón, zapallito, brotes bambú</li>
+                        <li>100g espinaca cocida</li>
+                        <li>2 cdas aceite de sésamo</li>
+                        <li>Jengibre rallado + cúrcuma</li>
+                        <li>1/4 taza caldo</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Saltear carne 3-4 min, retirar. Saltear vegetales 8-10 min muy cocidos. Volver carne. Agregar líquidos y especias. Cocinar 3-5 min más.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Pollo al Curry (2 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>300g pollo en cubos</li>
+                        <li>Zanahoria, zapallito, morrón rojo</li>
+                        <li>250ml leche de coco</li>
+                        <li>1 cda curry + cúrcuma + jengibre</li>
+                        <li>Aceite de coco</li>
+                        <li>Parte verde de cebollín</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Dorar pollo 5 min, retirar. Saltear vegetales 5 min. Agregar especias 1 min. Volver pollo, agregar leche de coco. Cocinar 15-20 min mínimo hasta vegetales muy tiernos.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Milanesas de Pollo con Almendras (2 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>2 supremas pollo (150g c/u)</li>
+                        <li>1 taza harina de almendras</li>
+                        <li>1 huevo batido</li>
+                        <li>2 cdas psyllium husk</li>
+                        <li>Especias: páprika, ajo en polvo, sal, orégano</li>
+                        <li>Aceite para freír/hornear</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Aplanar supremas. Mezclar harina con especias. Pasar por huevo, luego por harina presionando bien. Hornear 200°C 25 min (voltear a mitad) o freír 5-6 min por lado.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Omelette de Vegetales (1 porción)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>2-3 huevos</li>
+                        <li>1/2 taza espinaca cocida escurrida</li>
+                        <li>1/4 taza morrón rojo cocido</li>
+                        <li>2 cdas zanahoria rallada cocida</li>
+                        <li>30g queso parmesano rallado</li>
+                        <li>1 cda leche de almendras</li>
+                        <li>Aceite o manteca</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Pre-cocinar todos los vegetales, escurrir bien. Batir huevos con leche y especias. Agregar vegetales y queso. Cocinar en sartén 3-4 min, doblar a la mitad. Cocinar 2 min más.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Crema de Zapallo y Jengibre (4 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>600g zapallo cocido</li>
+                        <li>1 zanahoria grande cocida</li>
+                        <li>2 tazas caldo de pollo</li>
+                        <li>1/2 taza leche de coco</li>
+                        <li>1 cda jengibre fresco rallado</li>
+                        <li>Cúrcuma, nuez moscada, sal, pimienta</li>
+                        <li>Ghee o aceite de coco</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Licuar zapallo y zanahoria muy cocidos con caldo hasta cremoso. Calentar con leche de coco, jengibre, ghee y especias 5 min sin hervir. Servir con aceite de oliva encima.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Sopa de Pollo con Vegetales (4 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>400g pollo en cubos</li>
+                        <li>2 zanahorias + 2 zapallitos + morrón rojo</li>
+                        <li>1 tallo apio picado</li>
+                        <li>Parte verde de puerro o cebollín</li>
+                        <li>6 tazas caldo de huesos</li>
+                        <li>Laurel, tomillo, perejil fresco</li>
+                        <li>Sal, pimienta, cúrcuma</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Dorar cubos de pollo. Agregar todos los vegetales, saltear 5 min. Agregar caldo, laurel y tomillo. Cocinar 30 min mínimo hasta vegetales muy tiernos. Agregar perejil al final.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Puré de Zapallo con Manteca (4 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>800g zapallo cocido muy tierno</li>
+                        <li>2-3 cdas manteca o ghee</li>
+                        <li>Sal, pimienta, nuez moscada</li>
+                        <li>Queso parmesano rallado (opcional)</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Cocinar zapallo hasta que se deshaga. Pisarlo con tenedor o procesar. Agregar manteca y especias. Mezclar bien hasta cremoso. Servir con parmesano.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Puré de Zanahoria (4 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>6 zanahorias grandes cocidas muy tiernas</li>
+                        <li>2-3 cdas manteca</li>
+                        <li>1/4 taza leche de almendras</li>
+                        <li>Sal, pimienta, jengibre en polvo</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Hervir zanahorias hasta muy blandas. Procesar con manteca y leche de almendras hasta cremoso. Sazonar con sal, pimienta y jengibre.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Pollo Relleno de Espinaca (2 porciones)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>2 supremas de pollo</li>
+                        <li>1 taza espinaca cocida bien escurrida</li>
+                        <li>50g queso parmesano rallado</li>
+                        <li>30g queso crema sin lactosa</li>
+                        <li>Sal, pimienta, orégano</li>
+                        <li>Aceite de oliva</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Hacer corte horizontal en supremas para abrir como bolsillo. Mezclar espinaca cocida con quesos. Rellenar pollo, cerrar con palillos. Sellar en sartén, luego hornear 180°C por 20-25 min.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Hamburguesas Caseras con Vegetales (4 hamburguesas)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>500g carne picada magra</li>
+                        <li>1/4 taza zanahoria rallada cocida</li>
+                        <li>2 cdas morrón rojo picado cocido</li>
+                        <li>2 cdas perejil fresco picado</li>
+                        <li>30g queso en cubitos (parmesano o gouda)</li>
+                        <li>1 huevo</li>
+                        <li>2 cdas harina de almendras</li>
+                        <li>Sal, pimienta, comino, pimentón</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Mezclar todos los ingredientes. Formar 4 medallones. Cocinar a la plancha o parrilla 5-6 min por lado. Servir con vegetales cocidos o en tortilla de almendras.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Batido Verde (1 porción)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>1 taza leche de almendras sin azúcar</li>
+                        <li>1/4 palta</li>
+                        <li>1/2 manzana cocida enfriada</li>
+                        <li>1 cda mantequilla de almendras</li>
+                        <li>1/2 taza espinaca cocida congelada</li>
+                        <li>Canela + hielo</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Licuar todos los ingredientes hasta cremoso. Agregar hielo si desea más frío. Consumir inmediatamente.</p>
+                </div>
+                
+                <div class="recipe-card">
+                    <h4>Bowl de Yogur (1 porción)</h4>
+                    <p><strong>Ingredientes:</strong></p>
+                    <ul>
+                        <li>150g yogur griego sin lactosa</li>
+                        <li>1 cda mantequilla de almendras</li>
+                        <li>5 frutillas cortadas (peladas)</li>
+                        <li>10 arándanos</li>
+                        <li>1 cda semillas de lino molido</li>
+                        <li>Canela en polvo</li>
+                    </ul>
+                    <p><strong>Preparación:</strong> Colocar yogur en bowl. Agregar mantequilla de almendras. Decorar con frutos rojos, lino molido y canela. Mezclar al comer.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Shopping List Section -->
+        
+        <!-- Success Expectations -->
+        <section class="tips-section">
+            <h2 class="section-title">Qué Esperar - Cronograma de Resultados</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">📅</div>
+                    <h3 class="tip-title">Semana 1-2: Adaptación</h3>
+                    <p class="tip-text">Posible aumento de sed, cambios en energía, cefaleas leves. Todo normal. Aumentar agua y sal. Evacuaciones pueden variar.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🌟</div>
+                    <h3 class="tip-title">Semana 3-4: Estabilización</h3>
+                    <p class="tip-text">Energía MEJORA notablemente. Distensión reduce progresivamente. Evacuaciones más regulares. Mejor sueño.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">✨</div>
+                    <h3 class="tip-title">Semana 5-8: Adaptación Completa</h3>
+                    <p class="tip-text">Máxima energía y concentración. Distensión mínima o ausente. Estreñimiento resuelto. Estado general muy mejorado.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">🎯</div>
+                    <h3 class="tip-title">Señales de Éxito</h3>
+                    <p class="tip-text">Menos distensión, evacuaciones diarias, más energía, mejor concentración, mejor sueño, sin dolor abdominal.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <div style="margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--gray-3); text-align: center; color: var(--gray-7); font-size: 13px;">
+            <p style="margin-bottom: 8px;"><strong>Plan FODMAP para Divertículos</strong></p>
+            <p style="margin-bottom: 8px;">Romina Gancman • 38 años • Noviembre 2025</p>
+            <p style="margin-bottom: 8px;">Diseñado considerando: Divertículos • Estreñimiento Crónico • Distensión Abdominal</p>
+            <p style="margin-bottom: 8px;"><strong>Protocolo basado en:</strong> FODMAP Universidad de Monash + Protocolo Terapéutico + Protocolo Divertículos</p>
+            <p style="margin-top: 16px; font-size: 12px; color: var(--gray-6);">
+                Revisión recomendada cada 4 semanas.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
